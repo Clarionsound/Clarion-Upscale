@@ -1,4 +1,6 @@
 # Clarion Upscale 1
+**Weights:** [Hugging Face (placeholder; coming soon)](https://huggingface.co/Clarionsound/Clarion-Upscale)
+
 
 Clarion is a Python SDK and command-line tool for restoring compressed or band-limited audio. It processes files, NumPy arrays and PyTorch tensors. Upscale 1 runs at 44,100 Hz and preserves the input channel count.
 
