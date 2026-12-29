@@ -1,0 +1,2 @@
+include docs/INTEGRATION_GUIDE.md
+include examples/*.py

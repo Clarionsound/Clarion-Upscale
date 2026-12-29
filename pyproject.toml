@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=70.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clarion-audio"
+version = "0.1.0"
+description = "Clarion developer inference SDK and CLI for stereo audio restoration (Clarion Upscale 1)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Clarion Audio Research" },
+]
+keywords = [
+    "audio",
+    "audio-super-resolution",
+    "audio-restoration",
+    "bandwidth-extension",
+    "flow-matching",
+    "pytorch",
+    "stereo",
+]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.2.0",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "soundfile>=0.12.1",
+]
+
+[project.optional-dependencies]
+safetensors = [
+    "safetensors>=0.4.0",
+]
+dev = [
+    "safetensors>=0.4.0",
+    "pytest>=8.0.0",
+    "build>=1.2.0",
+]
+
+[project.scripts]
+clarion = "clarion.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["clarion*"]
+
+[tool.setuptools.package-data]
+clarion = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
